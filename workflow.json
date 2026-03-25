@@ -1,0 +1,60 @@
+{
+  "name": "Lead Sniper Final",
+  "nodes": [
+    {
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "parameters": {
+        "mode": "every5Minutes"
+      }
+    },
+    {
+      "name": "Get Stargazers",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://api.github.com/repos/n8n-io/n8n/stargazers"
+      }
+    },
+    {
+      "name": "Split",
+      "type": "n8n-nodes-base.splitInBatches",
+      "parameters": {
+        "batchSize": 1
+      }
+    },
+    {
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "parameters": {
+        "waitTime": 1
+      }
+    },
+    {
+      "name": "Get User",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://api.github.com/users/{{$json['login']}}"
+      }
+    },
+    {
+      "name": "Filter",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json['followers']}}",
+              "operation": "larger",
+              "value2": 100
+            },
+            {
+              "value1": "={{$json['public_repos']}}",
+              "operation": "larger",
+              "value2": 50
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

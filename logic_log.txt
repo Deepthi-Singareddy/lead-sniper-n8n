@@ -1,0 +1,8 @@
+To handle GitHub API rate limits:
+
+1. Used a GitHub Personal Access Token (5000 requests/hour).
+2. Implemented SplitInBatches to process users one by one.
+3. Added a Wait node (1 second delay) between API calls.
+
+To track new stargazers:
+- Stored previously processed usernames and skipped duplicates.
